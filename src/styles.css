@@ -547,9 +547,11 @@ em {
   pointer-events: none;
 }
 .curious-fish {
+  /* Easter egg: hidden-but-clickable fish. Kept inside the visible shoal-one
+     area of the hero (empty left side) so it stays on-screen AND reachable. */
   position: absolute;
-  left: -30px;
-  top: 90px;
+  left: 8px;
+  top: 118px;
   pointer-events: auto;
   padding: 20px;
   color: #c1e3df;
@@ -572,7 +574,7 @@ em {
 .curious-fish.is-found .fish {
   color: #dcfff1;
   opacity: 1;
-  transform: rotate(-18deg) translateX(-22px);
+  transform: rotate(-8deg) scale(1.08);
 }
 .fish-spark {
   position: absolute;
