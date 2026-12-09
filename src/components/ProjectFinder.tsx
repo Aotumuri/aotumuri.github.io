@@ -4,7 +4,7 @@ import './ProjectFinder.css';
 import { matchesPath, readProjects, type Project } from '../lib/hub';
 import { useLanguage } from '../i18n/language';
 
-const source = 'https://raw.githubusercontent.com/Aotumuri/hub/main/_data/projects.json';
+const source = 'https://aotumuri.github.io/hub/projects.json';
 
 export default function ProjectFinder() {
   const [projects, setProjects] = useState<Project[]>(savedProjects);
