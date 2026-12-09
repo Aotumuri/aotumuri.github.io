@@ -11,7 +11,7 @@
 The owner decided these imported rules do NOT apply to this repo; follow the line here instead.
 
 - §4 README: `README.md` stays Japanese-only; do not add `README.ja.md` or an English README.
-- §5 UI localization: UI text supports Japanese and English, but Japanese stays the default (no forced English-first rewrite).
+- §5 UI localization: UI supports Japanese and English. Japanese is the source text; the first visit follows the browser language (Japanese browsers → ja, others → en), then the saved choice. New UI strings go in `src/i18n/messages.ts` for both languages, and content prose in `src/content.ts` as `{ ja, en }`. Static HTML (`index.html`, `scripts/copy-pages.mjs`) stays Japanese for SEO.
 - §8 Frontend: keep React + TSX components; do not migrate to Vue or Single File Components.
 - §10 Naming: keep existing file and directory names (`src/hooks`, `useOcean.ts`, `copy-pages.mjs`, …); new files follow the surrounding style, not UpperCamelCase.
 

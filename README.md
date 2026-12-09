@@ -28,14 +28,16 @@ pnpm preview
 
 ## 内容を編集する
 
-- `src/content.ts`：名前、キャッチコピー、自己紹介、制作物、技術、連絡先。
+- `src/content.ts`：名前、キャッチコピー、自己紹介、制作物、技術、連絡先。文章は `{ ja, en }` の形で日本語と英語の両方を書きます。
+- `src/i18n/messages.ts`：画面上の文言（見出し、ボタン、読み上げ用ラベルなど）の日本語と英語。キーを追加するときは両方の言語に書きます。
+- `src/i18n/language.tsx`：表示言語の判定と切り替え。初回はブラウザの言語が日本語なら日本語、それ以外は英語で表示し、ヘッダー右上（404・作品一覧・隠しページでは右上）のボタンで切り替えた言語を `localStorage` に保存します。
 - `src/styles.css`：連続した背景グラデーション、余白、文字、動き、モバイル表示。
 - `src/components/Ocean.tsx`：波、光、泡、魚、クラゲ、海底のSVG装飾。
 - `src/components/OceanScenery.css`：水の反射、遠くの魚群・エイ・クラゲ、深海の光、岩・海藻・遺跡の配置と動き。装飾はセクションの位置と高さに追従します。
 - `src/components/Works.tsx` / `Works.css`：OpenFrontの参加実績と制作物一覧。
 - 制作物の「使ってみる」は `src/data/github-activity.json` の `homepage`、ソースコードは `url` に進みます。`homepage` が未設定の場合、「使ってみる」は表示しません。
 - スマートフォンでは水深ナビゲーションが画面下の固定メニューに切り替わります。既存の英語表記で現在位置を表示し、端末下部のセーフエリアに対応しています。
-- `src/data/github-activity.json`：OpenFrontの役割・代表PR・MLSリンクと、公開リポジトリ情報。
+- `src/data/github-activity.json`：OpenFrontの役割・代表PR・MLSリンクと、公開リポジトリ情報。代表PRの題名、`asOf`、MLSの説明は `{ ja, en }` で書きます。
 - `src/components/LogoIntro.tsx`：初回のロゴ表示、スキップ、フェード。
 - `src/components/BelowSeabed.tsx`：海底の停止位置でスクロールを遮断し、次の下方向の操作で解除・秘密のリンクを表示。
 - `src/hooks/useOcean.ts`：表示領域の検出、深度表示、`.w.` ショートカット。
