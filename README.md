@@ -46,7 +46,7 @@ pnpm preview
 - `/projects/`（`src/App.tsx` の `ProjectsPage`）：hubの作品一覧をすべて検索できるページ。ヘッダーの「All works」とWorks欄の「すべての作品を見る」から移動できます。`scripts/copy-pages.mjs` がビルド時に `dist/projects/index.html` を作ります。
 - `src/data/hub-projects.json`：hubの作品一覧の保存データ（2026年11月1日取得）。404と `/projects/` ではhubの公開JSONを読み込み、接続できない場合はこのデータを表示します。トップの厳選作品には追加しません。
 
-404の一覧の提供元は [hub](https://github.com/Aotumuri/hub) の `_data/projects.json` です。作品名・説明で検索できます。URLのホストと作品パスが一致する場合だけ、作品のトップを候補として案内します。自動転送はしません。hubは過去の公開終了・移転履歴やリンクの稼働状況を記録していないため、一覧から作品の削除理由や現在の閲覧可否は断定しません。保存データを更新する場合は、hubの同ファイルの内容をコピーしてください。
+404の一覧の提供元は [HubがGitHub Pagesに公開する `projects.json`](https://aotumuri.github.io/hub/projects.json) です。作品名・説明で検索できます。URLのホストと作品パスが一致する場合だけ、作品のトップを候補として案内します。自動転送はしません。hubは過去の公開終了・移転履歴やリンクの稼働状況を記録していないため、一覧から作品の削除理由や現在の閲覧可否は断定しません。保存データを更新する場合は、公開URLのJSONを `src/data/hub-projects.json` にコピーしてください。
 
 制作物は本人所有の公開リポジトリから選び、説明・READMEを確認して掲載しています。仮のMemoxt・AI Researchカードは外しました。表示する制作物と分類、日本語の説明は `src/content.ts`、GitHub由来のメタデータは `src/data/github-activity.json` で編集できます。
 
