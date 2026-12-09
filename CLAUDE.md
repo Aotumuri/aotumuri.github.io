@@ -6,6 +6,15 @@
 
 <!-- For humans: Claude records project knowledge below (the rule is in UserRequests.md §4). Keep only what Claude cannot infer from the code. Run /fill-claude-notes to draft it. HTML comments are stripped before Claude reads this file, so they cost no tokens. -->
 
+### Overrides of UserRequests.md
+
+The owner decided these imported rules do NOT apply to this repo; follow the line here instead.
+
+- §4 README: `README.md` stays Japanese-only; do not add `README.ja.md` or an English README.
+- §5 UI localization: UI text supports Japanese and English, but Japanese stays the default (no forced English-first rewrite).
+- §8 Frontend: keep React + TSX components; do not migrate to Vue or Single File Components.
+- §10 Naming: keep existing file and directory names (`src/hooks`, `useOcean.ts`, `copy-pages.mjs`, …); new files follow the surrounding style, not UpperCamelCase.
+
 ### Commands
 
 - Install: `pnpm install` (Node 22; pnpm version pinned in `package.json` `packageManager`)
@@ -17,7 +26,7 @@
 
 ### Conventions
 
-- Stack is Vite + React 19 + TypeScript (not Vue). Site copy is Japanese, written directly in `src/content.ts` and components; there is no i18n layer.
+- Stack is Vite + React 19 + TypeScript.
 - `README.md` is Japanese-only and documents where each part of the site is edited; update it when you move or add a section.
 - Deploy: every push to `main` runs `.github/workflows/deploy.yml` and publishes to https://aotumuri.github.io/. The owner commits straight to `main` (no PRs).
 - Works list is fixed to the 12 owner-chosen repos plus fixed OpenFront facts in `src/data/github-activity.json`; never auto-add projects or fetch live PR counts.
