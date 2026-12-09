@@ -1,7 +1,10 @@
 import { openfront, profile, projectGroups, projects } from '../content';
+import { useLanguage } from '../i18n/language';
 import './Works.css';
 
 export default function Works() {
+  const { messages, pick } = useLanguage();
+  const text = messages.works;
   return (
     <>
       <div className="section-heading">
@@ -9,7 +12,7 @@ export default function Works() {
           <h2 id="works-title">
             Works &amp; <em>OSS.</em>
           </h2>
-          <p className="section-subtitle">参加しているものと、自分で作ったもの</p>
+          <p className="section-subtitle">{text.subtitle}</p>
         </div>
         <span className="small-label">PUBLIC PROJECTS / {projects.length}</span>
       </div>
@@ -17,7 +20,7 @@ export default function Works() {
       <article className="oss-contribution" aria-labelledby="openfront-title">
         <div className="oss-overview">
           <div>
-            <p className="small-label">OSSへの参加</p>
+            <p className="small-label">{text.ossLabel}</p>
             <h3 id="openfront-title">
               <a
                 href="https://github.com/openfrontio/OpenFrontIO"
@@ -28,23 +31,23 @@ export default function Works() {
               </a>
             </h3>
             <p>
-              ブラウザで遊べるリアルタイムストラテジーゲームです。
+              {text.openfrontIntro}
               <br />
-              翻訳を取りまとめる{openfront.role}を担当しています（{openfront.asOf}）。
+              {text.openfrontRole(openfront.role, pick(openfront.asOf))}
               <br />
-              UIの改善や不具合修正など、開発にも参加しています。
+              {text.openfrontDevelopment}
             </p>
           </div>
         </div>
         <dl className="contribution-statistics">
           <div>
-            <dt>マージ済みPR</dt>
+            <dt>{text.mergedPrs}</dt>
             <dd>
               <a
                 href={openfront.mergedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="マージ済みPR 100件以上。GitHubで確認"
+                aria-label={text.mergedPrsLabel}
               >
                 {openfront.mergedDisplay}
               </a>
@@ -52,13 +55,13 @@ export default function Works() {
           </div>
         </dl>
         <div className="contribution-examples">
-          <span>代表的なPR</span>
+          <span>{text.examplePrs}</span>
           <ul>
             {openfront.examples.map((example) => (
               <li key={example.number}>
                 <a href={example.url} target="_blank" rel="noopener noreferrer">
                   <span>#{example.number}</span>
-                  {example.title}
+                  {pick(example.title)}
                   <span aria-hidden="true">↗</span>
                 </a>
               </li>
@@ -68,7 +71,7 @@ export default function Works() {
         <section className="mls-project" aria-labelledby="mls-title">
           <div>
             <h4 id="mls-title">{openfront.mls.name}</h4>
-            <p>{openfront.mls.description}</p>
+            <p>{pick(openfront.mls.description)}</p>
           </div>
           <div className="mls-links">
             {openfront.mls.links.map(link => (
@@ -87,8 +90,8 @@ export default function Works() {
       </article>
 
       <div className="own-projects-heading">
-        <h3>その他作ったもの</h3>
-        <span>公開しているものから、いくつか。</span>
+        <h3>{text.ownHeading}</h3>
+        <span>{text.ownNote}</span>
       </div>
       <div className="project-groups">
         {projectGroups.map((group) => (
@@ -97,7 +100,7 @@ export default function Works() {
             key={group.id}
             aria-labelledby={`project-group-${group.id}`}
           >
-            <h4 id={`project-group-${group.id}`}>{group.name}</h4>
+            <h4 id={`project-group-${group.id}`}>{pick(group.name)}</h4>
             <ul>
               {projects
                 .filter((project) => project.group === group.id)
@@ -112,7 +115,7 @@ export default function Works() {
                       <span className="repository-name">{project.name}</span>
                       <span aria-hidden="true">↗</span>
                     </a>
-                    <p>{project.description}</p>
+                    <p>{pick(project.description)}</p>
                     {project.language && (
                       <span className="repository-language">{project.language}</span>
                     )}
@@ -123,18 +126,18 @@ export default function Works() {
                           href={project.homepage}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`${project.name}を使ってみる（新しいタブ）`}
+                          aria-label={text.tryItLabel(project.name)}
                         >
-                          使ってみる <span aria-hidden="true">↗</span>
+                          {text.tryIt} <span aria-hidden="true">↗</span>
                         </a>
                       )}
                       <a
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${project.name}のソースコードをGitHubで見る（新しいタブ）`}
+                        aria-label={text.sourceLabel(project.name)}
                       >
-                        ソースコード <span aria-hidden="true">↗</span>
+                        {text.source} <span aria-hidden="true">↗</span>
                       </a>
                     </div>
                   </li>
@@ -145,7 +148,7 @@ export default function Works() {
       </div>
       <div className="works-footer">
         <a href={`${import.meta.env.BASE_URL}projects/`} className="underlined-link works-all-link">
-          すべての作品を見る <span aria-hidden="true">→</span>
+          {text.seeAll} <span aria-hidden="true">→</span>
         </a>
         <a
           href={`${profile.github}?tab=repositories`}
@@ -153,7 +156,7 @@ export default function Works() {
           rel="noopener noreferrer"
           className="underlined-link"
         >
-          GitHubの一覧へ <span aria-hidden="true">↗</span>
+          {text.githubList} <span aria-hidden="true">↗</span>
         </a>
       </div>
     </>

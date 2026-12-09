@@ -321,6 +321,31 @@ em {
 .header-github > span {
   font-size: 19px;
 }
+.language-switch {
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: #e1f2f0cc;
+  background: transparent;
+  border: 1px solid #d4f2f040;
+  border-radius: 999px;
+  padding: 6px 13px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.language-switch:hover,
+.language-switch:focus-visible {
+  color: white;
+  border-color: var(--accent);
+}
+.hidden-page > .page-language-switch {
+  position: absolute;
+  top: 36px;
+  right: 5%;
+  z-index: 2;
+}
 .depth-navigation {
   position: fixed;
   top: 50%;
@@ -1313,6 +1338,10 @@ em {
   .header-github,
   .site-header nav .header-projects {
     display: none;
+  }
+  .language-switch {
+    font-size: 10px;
+    padding: 5px 10px;
   }
   .hero {
     height: 100svh;

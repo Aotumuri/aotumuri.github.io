@@ -4,24 +4,36 @@
   "openfront": {
     "repository": "openfrontio/OpenFrontIO",
     "role": "Translation Lead",
-    "asOf": "2026年10月現在",
+    "asOf": {
+      "ja": "2026年10月現在",
+      "en": "as of October 2026"
+    },
     "mergedDisplay": "100+",
     "mergedUrl": "https://github.com/openfrontio/OpenFrontIO/pulls?q=is%3Apr+author%3AAotumuri+is%3Amerged",
     "examples": [
       {
         "number": 786,
-        "title": "領土のパターン表示（Patterned territory）",
+        "title": {
+          "ja": "領土のパターン表示（Patterned territory）",
+          "en": "Patterned territory"
+        },
         "url": "https://github.com/openfrontio/OpenFrontIO/pull/786"
       },
       {
         "number": 412,
-        "title": "クイックチャットの追加（Add quick chat）",
+        "title": {
+          "ja": "クイックチャットの追加（Add quick chat）",
+          "en": "Add quick chat"
+        },
         "url": "https://github.com/openfrontio/OpenFrontIO/pull/412"
       }
     ],
     "mls": {
       "name": "MLS Project",
-      "description": "OpenFrontの翻訳プロジェクトです。",
+      "description": {
+        "ja": "OpenFrontの翻訳プロジェクトです。",
+        "en": "The translation project for OpenFront."
+      },
       "links": [
         {
           "label": "Crowdin",

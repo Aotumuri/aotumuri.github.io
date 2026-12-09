@@ -7,6 +7,8 @@ import BelowSeabed from './components/BelowSeabed';
 import { Navigation } from './components/Navigation';
 import { hasSeenIntro, LogoIntro } from './components/LogoIntro';
 import { useAuroraShortcut, useOcean, useReducedMotion } from './hooks/useOcean';
+import { useLanguage } from './i18n/language';
+import { LanguageSwitch } from './components/LanguageSwitch';
 
 function SectionLabel({
   number,
@@ -28,12 +30,12 @@ function SectionLabel({
 }
 
 function HiddenPage({ secret }: { secret: boolean }) {
+  const { messages } = useLanguage();
+  const text = messages.hidden;
   const [opened, setOpened] = useState(false);
   useEffect(() => {
-    document.title = secret ? '隠しページ — Aotumuri' : '404 — ページが見つかりません | Aotumuri';
-    const description = secret
-      ? 'Aotumuriの隠しページです。'
-      : '指定したURLに該当するページはありません。公開中の作品はAotumuriのトップページからご覧ください。';
+    document.title = secret ? messages.meta.secretTitle : messages.meta.notFoundTitle;
+    const description = secret ? messages.meta.secretDescription : messages.meta.notFoundDescription;
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
       ?.setAttribute('content', description);
@@ -44,10 +46,11 @@ function HiddenPage({ secret }: { secret: boolean }) {
       document.head.append(robots);
     }
     robots.content = 'noindex';
-  }, [secret]);
+  }, [secret, messages]);
   return (
     <main className={`hidden-page ${secret ? 'secret-page' : 'not-found-page'}`}>
       <div className="secret-stars" aria-hidden="true" />
+      <LanguageSwitch className="page-language-switch" />
       <span className="eyebrow hidden-masthead">
         AOTUMURI / {secret ? 'THE UNCHARTED' : 'LOST AT SEA'}
       </span>
@@ -56,7 +59,7 @@ function HiddenPage({ secret }: { secret: boolean }) {
           <button
             className={`treasure ${opened ? 'is-open' : ''}`}
             onClick={() => setOpened(!opened)}
-            aria-label={opened ? '宝箱を閉じる' : '宝箱を開く'}
+            aria-label={opened ? text.closeChest : text.openChest}
             aria-expanded={opened}
           >
             <svg viewBox="0 0 180 150" fill="none" aria-hidden="true">
@@ -76,9 +79,9 @@ function HiddenPage({ secret }: { secret: boolean }) {
             </svg>
           </button>
           <p className="eyebrow">3,200 M / A SMALL DISCOVERY</p>
-          <h1>宝箱発見！</h1>
+          <h1>{text.found}</h1>
           <p className="hidden-message" role="status">
-            {opened ? '中身はまだありません（？）' : 'とりあえず宝箱を置いてみました。'}
+            {opened ? text.chestEmpty : text.chestIdle}
           </p>
         </>
       ) : (
@@ -87,12 +90,12 @@ function HiddenPage({ secret }: { secret: boolean }) {
             <Fish />
           </div>
           <h1 className="error-number">404</h1>
-          <p className="hidden-message">このURLには今、ページがありません。</p>
-          <p className="secret-note">以前公開していた作品やページは、移動したり、公開を終了したりしている可能性があります。URLが間違っている場合もあります。</p>
+          <p className="hidden-message">{text.notFoundMessage}</p>
+          <p className="secret-note">{text.notFoundNote}</p>
         </>
       )}
       <a className="underlined-link" href={import.meta.env.BASE_URL}>
-        {secret ? 'Return to surface' : 'Aotumuriのトップへ'} <span aria-hidden="true">↗</span>
+        {secret ? text.returnSurface : text.toTop} <span aria-hidden="true">↗</span>
       </a>
       {!secret && <ProjectFinder />}
     </main>
@@ -100,31 +103,35 @@ function HiddenPage({ secret }: { secret: boolean }) {
 }
 
 function ProjectsPage() {
+  const { messages } = useLanguage();
+  const text = messages.projects;
   useEffect(() => {
-    document.title = 'すべての作品 | Aotumuri';
-  }, []);
+    document.title = messages.meta.projectsTitle;
+  }, [messages]);
   return (
     <main className="hidden-page projects-page">
       <div className="secret-stars" aria-hidden="true" />
       <span className="eyebrow hidden-masthead">AOTUMURI / ALL PROJECTS</span>
+      <LanguageSwitch className="page-language-switch" />
       <a className="projects-back" href={import.meta.env.BASE_URL}>
-        <span aria-hidden="true">←</span> Back to surface
+        <span aria-hidden="true">←</span> {text.back}
       </a>
       <div className="lost-fish projects-fish" aria-hidden="true">
         <Fish />
       </div>
-      <h1>すべての作品</h1>
-      <p className="hidden-message">GitHub Pagesで公開している作品の一覧です。</p>
-      <p className="secret-note">トップページでは厳選した作品だけを紹介しています。ここでは公開中の作品をすべて検索できます。</p>
+      <h1>{text.heading}</h1>
+      <p className="hidden-message">{text.message}</p>
+      <p className="secret-note">{text.note}</p>
       <ProjectFinder />
       <a className="underlined-link projects-home-link" href={import.meta.env.BASE_URL}>
-        Aotumuriのトップへ <span aria-hidden="true">↗</span>
+        {text.toTop} <span aria-hidden="true">↗</span>
       </a>
     </main>
   );
 }
 
 export default function App() {
+  const { messages, pick } = useLanguage();
   const base = import.meta.env.BASE_URL;
   const path = location.pathname;
   const isSecret = path === `${base}secret.html`;
@@ -164,6 +171,9 @@ export default function App() {
       removeEventListener('keydown', key);
     };
   }, [intro, closeIntro]);
+  useEffect(() => {
+    if (isHome) document.title = messages.meta.homeTitle;
+  }, [isHome, messages]);
   if (isProjects) return <ProjectsPage />;
   if (!isHome) return <HiddenPage secret={isSecret} />;
 
@@ -171,7 +181,7 @@ export default function App() {
     <>
       <div className={`ocean-world ${aurora ? 'aurora-active' : ''}`} inert={intro}>
         <a className="skip-link" href="#main">
-          コンテンツへ移動
+          {messages.hero.skipLink}
         </a>
         <Ocean />
         <div className="aurora" aria-hidden="true" />
@@ -184,11 +194,11 @@ export default function App() {
               </p>
               <h1 id="home-title">
                 {profile.name}
-                {profile.tagline && <span>{profile.tagline}</span>}
+                {profile.tagline && <span>{pick(profile.tagline)}</span>}
               </h1>
               <p className="hero-japanese">
                 {profile.headline.map((line) => (
-                  <span key={line}>{line}</span>
+                  <span key={line.ja}>{pick(line)}</span>
                 ))}
               </p>
               <a href="#about" className="dive-link">
@@ -196,7 +206,7 @@ export default function App() {
                   ↓
                 </span>
                 <span>
-                  下へスクロール<small>SCROLL</small>
+                  {messages.hero.scroll}<small>SCROLL</small>
                 </span>
               </a>
             </div>
@@ -207,7 +217,7 @@ export default function App() {
             <button
               className={`curious-fish ${fishFound ? 'is-found' : ''}`}
               onClick={() => setFishFound(true)}
-              aria-label="小さな魚に触れる"
+              aria-label={messages.hero.touchFish}
             >
               <Fish />
               <span className="fish-spark" aria-hidden="true">
@@ -237,16 +247,16 @@ export default function App() {
                   <h2 id="about-title">
                     About <em>me.</em>
                   </h2>
-                  <p className="section-subtitle">自己紹介</p>
+                  <p className="section-subtitle">{messages.about.subtitle}</p>
                 </div>
                 <div className="about-copy">
                   <span className="small-label">HELLO, I’M AOTUMURI.</span>
                   <p className="about-lead">
-                    {profile.about[0]}
+                    {pick(profile.about[0])}
                     <br />
-                    {profile.about[1]}
+                    {pick(profile.about[1])}
                   </p>
-                  <p>{profile.about[2]}</p>
+                  <p>{pick(profile.about[2])}</p>
                   <div className="interest-tags">
                     <span>Programming</span>
                     <span>AI & RL</span>
@@ -265,7 +275,7 @@ export default function App() {
               </div>
               <div className="section-footnote">
                 <span>A LITTLE ABOUT ME</span>
-                <span>「.w.」はドットタングステンドットです（？）</span>
+                <span>{messages.about.footnote}</span>
               </div>
             </div>
           </section>
@@ -299,11 +309,11 @@ export default function App() {
                     <br />
                     <em>interests.</em>
                   </h2>
-                  <p className="section-subtitle">使っている技術・勉強していること</p>
+                  <p className="section-subtitle">{messages.skills.subtitle}</p>
                   <p className="muted-copy">
-                    AIやゲーム開発に興味があります。
+                    {messages.skills.intro[0]}
                     <br />
-                    まだ勉強中のものも含みます。
+                    {messages.skills.intro[1]}
                   </p>
                   <div className="skills-jellies" aria-hidden="true">
                     <Jellyfish className="jelly-one" />
@@ -343,7 +353,7 @@ export default function App() {
               <h2 id="contact-title">
                 Find me <em>here.</em>
               </h2>
-              <p className="section-subtitle">AI系統の話、ぜひ！</p>
+              <p className="section-subtitle">{messages.contact.subtitle}</p>
               <div className="contact-links">
                 {contacts
                   .filter((contact) => contact.url.trim())
@@ -373,9 +383,9 @@ export default function App() {
               setIntro(true);
             }}
           >
-            ロゴをもう一度再生 <span aria-hidden="true">↻</span>
+            {messages.footer.replayLogo} <span aria-hidden="true">↻</span>
           </button>
-          <span className="footer-copyright">© {new Date().getFullYear()} Aotumuri · Built with Codex, directed and reviewed by me.</span>
+          <span className="footer-copyright">© {new Date().getFullYear()} Aotumuri · {messages.footer.builtWith}</span>
           <a href="#home">
             Back to surface <span aria-hidden="true">↑</span>
           </a>
@@ -386,9 +396,9 @@ export default function App() {
           role="status"
           aria-live="polite"
         >
-          {aurora ? '.w. < 呼んだ？' : fishFound ? 'きららん！ひかる魚！' : ''}
+          {aurora ? messages.discovery.aurora : fishFound ? messages.discovery.fish : ''}
           {aurora && (
-            <button onClick={() => setAurora(false)} aria-label="特別な演出を閉じる">
+            <button onClick={() => setAurora(false)} aria-label={messages.discovery.closeAurora}>
               ×
             </button>
           )}

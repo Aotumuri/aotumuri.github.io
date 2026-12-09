@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { mountWALogo } from '../vendor/wa-logo.js';
+import { useLanguage } from '../i18n/language';
 
 export function hasSeenIntro() {
   try {
@@ -18,6 +19,7 @@ export function LogoIntro({
   reduced: boolean;
   returnFocus: HTMLElement | null;
 }) {
+  const { messages } = useLanguage();
   const host = useRef<HTMLDivElement>(null);
   const skip = useRef<HTMLButtonElement>(null);
   const [leaving, setLeaving] = useState(false);
@@ -86,22 +88,22 @@ export function LogoIntro({
       className={`logo-intro ${leaving ? 'is-leaving' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Aotumuri ロゴアニメーション"
+      aria-label={messages.intro.dialog}
     >
       <div className="intro-center">
         <div ref={host} className="intro-logo" />
         <span>AOTUMURI</span>
-        <p>個人サイトです。</p>
+        <p>{messages.intro.tagline}</p>
         <p
           className={`intro-hint${ready ? ' is-ready' : ''}`}
           role="status"
           aria-hidden={!ready}
         >
-          マウスを動かすか、タップ・キー操作で進めます。
+          {messages.intro.hint}
         </p>
       </div>
       <button ref={skip} className="intro-skip text-button" onClick={onDone}>
-        スキップ <span aria-hidden="true">↗</span>
+        {messages.intro.skip} <span aria-hidden="true">↗</span>
       </button>
     </div>
   );

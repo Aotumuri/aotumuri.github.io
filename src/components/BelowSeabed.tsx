@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../i18n/language';
 
 const WHEEL_GESTURE_GAP = 450;
 
 export default function BelowSeabed({ enabled }: { enabled: boolean }) {
+  const { messages } = useLanguage();
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
@@ -116,7 +118,7 @@ export default function BelowSeabed({ enabled }: { enabled: boolean }) {
         inert={!revealed}
       >
         <a href={`${import.meta.env.BASE_URL}secret.html`}>
-          さらに下へ...... <span aria-hidden="true">↓</span>
+          {messages.seabed.further} <span aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
