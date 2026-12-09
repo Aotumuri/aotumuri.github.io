@@ -99,10 +99,36 @@ function HiddenPage({ secret }: { secret: boolean }) {
   );
 }
 
+function ProjectsPage() {
+  useEffect(() => {
+    document.title = 'すべての作品 | Aotumuri';
+  }, []);
+  return (
+    <main className="hidden-page projects-page">
+      <div className="secret-stars" aria-hidden="true" />
+      <span className="eyebrow hidden-masthead">AOTUMURI / ALL PROJECTS</span>
+      <a className="projects-back" href={import.meta.env.BASE_URL}>
+        <span aria-hidden="true">←</span> Back to surface
+      </a>
+      <div className="lost-fish projects-fish" aria-hidden="true">
+        <Fish />
+      </div>
+      <h1>すべての作品</h1>
+      <p className="hidden-message">GitHub Pagesで公開している作品の一覧です。</p>
+      <p className="secret-note">トップページでは厳選した作品だけを紹介しています。ここでは公開中の作品をすべて検索できます。</p>
+      <ProjectFinder />
+      <a className="underlined-link projects-home-link" href={import.meta.env.BASE_URL}>
+        Aotumuriのトップへ <span aria-hidden="true">↗</span>
+      </a>
+    </main>
+  );
+}
+
 export default function App() {
   const base = import.meta.env.BASE_URL;
   const path = location.pathname;
   const isSecret = path === `${base}secret.html`;
+  const isProjects = [`${base}projects`, `${base}projects/`, `${base}projects/index.html`].includes(path);
   const isHome = path === base || path === `${base}index.html` || path === base.replace(/\/$/, '');
   const reduced = useReducedMotion();
   const [intro, setIntro] = useState(() => isHome && !hasSeenIntro());
@@ -138,6 +164,7 @@ export default function App() {
       removeEventListener('keydown', key);
     };
   }, [intro, closeIntro]);
+  if (isProjects) return <ProjectsPage />;
   if (!isHome) return <HiddenPage secret={isSecret} />;
 
   return (

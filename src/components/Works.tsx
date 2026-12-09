@@ -144,6 +144,9 @@ export default function Works() {
         ))}
       </div>
       <div className="works-footer">
+        <a href={`${import.meta.env.BASE_URL}projects/`} className="underlined-link works-all-link">
+          すべての作品を見る <span aria-hidden="true">→</span>
+        </a>
         <a
           href={`${profile.github}?tab=repositories`}
           target="_blank"
