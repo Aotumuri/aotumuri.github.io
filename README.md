@@ -7,19 +7,19 @@
 
 ## 起動・確認
 
-Node.js 22 LTSを推奨します（Viteの要件はNode.js 20.19以上または22.12以上）。
+Node.js 22 LTSを推奨します（Viteの要件はNode.js 20.19以上または22.12以上）。パッケージ管理はpnpmです（`corepack enable` で `package.json` の指定バージョンが使えます）。
 
 ```sh
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 表示されたローカルURLを開きます。
 
 ```sh
-npm run typecheck
-npm run build
-npm run preview
+pnpm typecheck
+pnpm build
+pnpm preview
 ```
 
 `dist/` がそのまま公開できます。開発サーバーを停止するにはターミナルで `Ctrl+C`。
@@ -76,8 +76,8 @@ Google Fontsは任意の外部リクエストです。接続できない場合�
 手動でプロジェクトパスでのアセット動作を確認する場合（検索用canonicalは引き続き公開ルートを指します）：
 
 ```sh
-BASE_PATH=/Aotumuri-site/ npm run build
-npm run preview -- --base /Aotumuri-site/
+BASE_PATH=/Aotumuri-site/ pnpm build
+pnpm preview --base /Aotumuri-site/
 ```
 
 このとき `/Aotumuri-site/` で表示を確認します。画像・JS・秘密のページ・水面へのリンクはすべてこのbaseに従います。
@@ -86,7 +86,7 @@ npm run preview -- --base /Aotumuri-site/
 
 GitHub PagesのSettingsで独自ドメインとDNSを設定し、HTTPSを有効にします。必要な場合は実際のドメインだけを書いた `public/CNAME` を追加してください。ドメインを勝手に設定するファイルは用意していません。
 
-独自ドメインでは通常baseは `/` です。Pages側で正しくドメインを設定すればワークフローが対応します。手動公開する場合は `BASE_PATH=/ npm run build` を使用します。
+独自ドメインでは通常baseは `/` です。Pages側で正しくドメインを設定すればワークフローが対応します。手動公開する場合は `BASE_PATH=/ pnpm build` を使用します。
 
 ## 実装上の配慮
 

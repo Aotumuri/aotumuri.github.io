@@ -8,12 +8,12 @@
 
 ### Commands
 
-- Install: `npm ci` (this repo uses npm and `package-lock.json`, not pnpm; Node 22)
-- Dev server: `npm run dev` (Vite on 127.0.0.1)
-- Type check: `npm run typecheck`
-- Hub URL-matching checks: `node scripts/check-hub.mjs` (needs `npm ci` first; the only automated test)
-- Production build: `npm run build` (typecheck + Vite build + `scripts/copy-pages.mjs`, which writes `dist/projects/index.html`, `404.html`, `secret.html`, `.nojekyll`)
-- Check under a project-site base: `BASE_PATH=/Aotumuri-site/ npm run build && npm run preview -- --base /Aotumuri-site/`
+- Install: `pnpm install` (Node 22; pnpm version pinned in `package.json` `packageManager`)
+- Dev server: `pnpm dev` (Vite on 127.0.0.1)
+- Type check: `pnpm typecheck`
+- Hub URL-matching checks: `node scripts/check-hub.mjs` (needs `pnpm install` first; the only automated test)
+- Production build: `pnpm build` (typecheck + Vite build + `scripts/copy-pages.mjs`, which writes `dist/projects/index.html`, `404.html`, `secret.html`, `.nojekyll`)
+- Check under a project-site base: `BASE_PATH=/Aotumuri-site/ pnpm build && pnpm preview --base /Aotumuri-site/`
 
 ### Conventions
 
