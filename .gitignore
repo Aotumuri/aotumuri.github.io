@@ -5,3 +5,6 @@ dist/
 test-results/
 .playwright/
 /docs/
+.claude/State/
+.claude/settings.local.json
+CLAUDE.local.md
