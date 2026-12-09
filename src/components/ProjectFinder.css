@@ -24,3 +24,11 @@
 .project-suggestion p { color: #bed7e0; font-size: 13px; margin: 0 0 10px; }
 .project-suggestion a { color: #d0eeee; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 600px) { .finder-results { grid-template-columns: 1fr; } .project-finder { margin-top: 38px; } }
+.projects-page { justify-content: flex-start; padding-top: 140px; padding-bottom: 90px; }
+.projects-page > .projects-back { position: absolute; top: 40px; left: 5%; font-size: 11px; letter-spacing: 0.5px; color: #a8cbd6; transition: color 0.2s; }
+.projects-page > .projects-back:hover { color: #d4fff3; }
+.projects-page > .projects-back > span { margin-right: 8px; }
+.projects-page > .hidden-message { font-size: clamp(14px, 2.4vw, 17px); }
+.projects-page > .secret-note { max-width: 36rem; font-size: 12px; line-height: 2; margin: 6px 0 0; color: #a2becd; }
+.projects-page > .projects-home-link { margin-top: 56px; }
+@media (max-width: 600px) { .projects-page { padding-top: 100px; } .projects-page > .projects-back { top: 34px; left: 7%; } .projects-page > .hidden-masthead { display: none; } }

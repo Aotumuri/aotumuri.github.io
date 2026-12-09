@@ -300,6 +300,14 @@ em {
   transform-origin: left;
   transition: transform 0.2s;
 }
+.site-header nav .header-projects {
+  padding-left: 35px;
+  border-left: 1px solid #d4f2f033;
+}
+.site-header nav .header-projects:after {
+  left: 35px;
+  width: calc(100% - 35px);
+}
 .site-header nav a:hover:after,
 .site-header nav a[aria-current]:after {
   transform: scaleX(1);
@@ -1302,7 +1310,8 @@ em {
     margin: 0 0 0 auto;
     letter-spacing: 0;
   }
-  .header-github {
+  .header-github,
+  .site-header nav .header-projects {
     display: none;
   }
   .hero {

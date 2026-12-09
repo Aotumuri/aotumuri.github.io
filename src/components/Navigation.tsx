@@ -18,6 +18,9 @@ export function Navigation({ active }: { active: string }) {
               {section.name}
             </a>
           ))}
+          <a className="header-projects" href={`${import.meta.env.BASE_URL}projects/`}>
+            All works
+          </a>
         </nav>
         <a
           className="header-github"
